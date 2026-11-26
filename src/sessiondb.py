@@ -10338,7 +10338,7 @@ def drop_after_until(result: dict[str, Any], args: argparse.Namespace, key: str)
 # the pattern pick candidates through the search index; the pattern itself decides every match.
 
 # Commands agents use for history lookups. The agent retrieval guide must name each one: a command
-# agents are not told about is a command they do not use (tests enforce this).
+# agents are not told about is a command they do not use.
 AGENT_COMMANDS = ("search-index", "read", "grep", "record-stream", "sessions")
 
 GREP_CONTEXT_CHARS = 150

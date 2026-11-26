@@ -346,7 +346,7 @@ class StoreKeeper:
 
 
 class ChangedPaths:
-    """Transcript paths reported since the last sync; an event naming no file forces a full listing."""
+    """Transcript paths reported since the last sync."""
 
     def __init__(self) -> None:
         self._lock = threading.Lock()

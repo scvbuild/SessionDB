@@ -1,4 +1,4 @@
-"""Download a cloud Claude session's events straight from the claude.ai API.
+"""Download a cloud Claude session's events straight from the Anthropic API.
 
 The endpoint and headers are the ones Claude Code itself uses to read cloud session
 history; they are not a documented public API, so every unexpected response raises

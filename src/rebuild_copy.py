@@ -5,10 +5,10 @@ read lock, upgrades the snapshot to the current schema in a private work directo
 every pre-existing logical record is unchanged (except search text, when asked to re-derive it),
 and only then publishes the copy beside a verification report. The live store is opened read-only and never written.
 
-`promote_copy` swaps a verified copy into the live location. It stops the SessionDB jobs, holds
+`promote_copy` swaps a verified copy into the live location. It stops the given jobs, holds
 the ingestion lock while it renames the live files into a rollback folder and the copy's files
-into place, installs the current code (which restarts the jobs), and checks the result. Any
-failure before the check passes restores the live files and the previous jobs. The rollback
+into place, runs the install command when one is given, and checks the result. Any failure
+before the check passes restores the live files; the jobs restart only if the install had not run. The rollback
 folder is kept; deleting it is a separate decision. Without `--execute` it only prints the plan.
 
 The copy is a snapshot: the first sync after promotion re-ingests whatever the live database
@@ -69,7 +69,7 @@ def _note(progress: Optional[Callable[[dict[str, Any]], None]], started: float, 
 
 
 def store_files(db_path: Path) -> dict[str, Path]:
-    """The three files that make one SessionDB store, read without opening it for writing."""
+    """The files that make one SessionDB store, read without opening it for writing."""
     connection = sqlite3.connect(sessiondb.read_only_uri(db_path.resolve()), uri=True, timeout=60)
     try:
         generation = connection.execute(

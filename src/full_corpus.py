@@ -159,7 +159,7 @@ def sync_cloud_session(
     session_id: str, project: str, title: str | None = None, root: Path | None = None,
     replace: bool = False, fetch: Callable[[str], list[dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
-    """Download a cloud session from the claude.ai API and save it as a transcript, without a model."""
+    """Download a cloud session from the Anthropic API and save it as a transcript, without a model."""
     _check_cloud_names(session_id, project)
     if fetch is None:
         token, organization = cloud_fetch.credentials()
@@ -378,7 +378,7 @@ def reconcile_source_relocations(
     db: sqlite3.Connection, discovered: list[tuple[str, Path, str]],
     candidate_paths: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Relocate an indexed transcript when its moved copy was later appended.
+    """Relocate an indexed transcript when its moved copy is identical or only appended to.
 
     With `candidate_paths` (a changed-paths sync), only indexed paths in it can have moved.
     """
@@ -1301,7 +1301,7 @@ def _compress_storage_block(item: tuple[bytes, int]) -> bytes:
 
 
 class _SourcePack:
-    """Read stored bytes from a v10 or v11 snapshot through pack handles opened at snapshot time."""
+    """Read stored bytes from a snapshot through pack handles opened at snapshot time."""
 
     def __init__(self, db: sqlite3.Connection, handle: Any, layout: str) -> None:
         self.db = db
@@ -1387,7 +1387,7 @@ def _source_event_join(layout: str, schema: str) -> str:
 
 
 def logical_fingerprints(db: sqlite3.Connection, schema: str = "main") -> dict[str, str]:
-    """Order-stable digests of every logical record, comparable across v10 and v11 layouts.
+    """Order-stable digests of every logical record, comparable across layouts.
 
     Objects and object references cover only objects reachable from events: a verified copy
     drops unreachable objects by design. Hashes are compared in hex, events in v10 form.
@@ -1618,7 +1618,7 @@ def build_storage_copy(
     large_block_target: int = sessiondb.LARGE_OBJECT_BLOCK_TARGET_BYTES,
     single_object_min: int = sessiondb.SINGLE_OBJECT_MIN_BYTES,
 ) -> dict[str, Any]:
-    """Write a verified current-schema copy of a v10 or v11 database; never modify the source.
+    """Write a verified current-schema copy of an older or current database; never modify the source.
 
     The copy keeps every event, its row identity, the search index (FTS tables are never
     rewritten), projection references, and every reachable object. Objects are grouped into solid
